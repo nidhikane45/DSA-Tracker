@@ -1,0 +1,20 @@
+[
+    {
+        "name": "Concentric Square Pattern",
+        "platform": "gfg",
+        "difficulty": "med",
+        "approach": "for loop, minimum",
+        "tookHelp": "no",
+        "solved_date": "13-06-2026",
+        "revision_date": "11-11-2026"
+    },
+    {
+        "name": "Pyramid",
+        "platform": "gfg",
+        "difficulty": "med",
+        "approach": "for loop",
+        "tookHelp": "no",
+        "solved_date": "15-06-2026",
+        "revision_date": "11-11-2026"
+    }
+]
