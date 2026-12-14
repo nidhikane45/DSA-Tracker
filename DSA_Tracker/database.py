@@ -19,7 +19,7 @@ cursor.execute("""
 
 conn.commit()
 
-def add_problems():
+def add_problem():
     name = input("Enter problem name - ")
     platform = input("Enter platform name - ")
     approach = input("Enter approach used - ")
@@ -43,7 +43,14 @@ def display_problems():
     
     records = cursor.fetchall()
     for i in records:
-        print(i)
+        print("ID -", i[0])
+        print("Problem Name -", i[1])
+        print("Platform -", i[2])
+        print("Approach -", i[3])
+        print("Difficulty -", i[4])
+        print("Date Solved -", i[5])
+        print("Revision Date -", i[6])
+        print("Took Help -", i[7])
 
 def search_problem():
     search_name = input("Enter problem to search - ")
@@ -51,10 +58,18 @@ def search_problem():
     cursor.execute("SELECT * FROM problems WHERE problem_name = ?", (search_name, ))
     
     res = cursor.fetchone()
-    print(res)
+
+    if res:
+        print(res)
+    else:
+        print("Problem not found!")
 
 def update_problem():
     problem_id = int(input("Enter problem id - "))
+    cursor.execute("SELECT * FROM problems WHERE ID = ?", (problem_id, ))
+    if cursor.fetchone() is None:
+        print("Problem not found!")
+        return
     
     print("1. Approach")
     print("2. Difficulty Level")
@@ -94,3 +109,8 @@ def delete_problem():
         "DELETE FROM problems WHERE ID = ?", (problem_id, )
     )
     conn.commit()
+
+    if cursor.rowcount == 0:
+        print("Problem not found!")
+    else:
+        print("Problem deleted successfully!")
