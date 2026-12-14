@@ -1,16 +1,5 @@
 from datetime import date
-import json
-
-try:
-    with open("problems.json", "r") as file:
-        problems = json.load(file)
-
-except FileNotFoundError:
-    problems = []
-
-def save_problems():
-    with open("problems.json", "w") as file:
-        json.dump(problems, file, indent=4)
+from database import problems, save_problems
 
 def add_problems():
     name = input("Enter problem name (or done) - ")
@@ -86,27 +75,3 @@ def delete_problem():
     problems.remove(problem)
     save_problems()
 
-while True:
-    print("1. Add problem")
-    print("2. Display problem")
-    print("3. Save problem")
-    print("4. Delete problem")
-    print("5. Update problem")
-    print("6. Exit")
-    choice = int(input("Enter your preferred choice - "))
-
-    if(choice == 1):
-        add_problems()
-    elif(choice == 2):
-        display_problems()
-    elif(choice == 3):
-        save_problems()
-    elif(choice == 4):
-        delete_problem()
-    elif(choice == 5):
-        update_problem()
-    elif(choice == 6):
-        print("Exiting...")
-        break
-    else:
-        print("Invalid choice!")
