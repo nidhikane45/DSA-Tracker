@@ -38,6 +38,30 @@ def add_problem():
 
     print("Problem added successfully!")
 
+def save_problem(name, platform, approach, difficulty, date_solved, took_help):
+    revision_date = "-"
+    cursor.execute("""
+            INSERT INTO problems (
+            problem_name, platform, approach, difficulty, date_solved, revision_date, took_help)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (name, platform, approach, difficulty, date_solved, revision_date, took_help))
+    
+    conn.commit()
+
+def get_all_problems():
+    cursor.execute("SELECT * FROM problems")
+
+    records = cursor.fetchall()
+    return records
+
+def search_problem_gui(name):
+        cursor.execute (
+            "SELECT * FROM problems WHERE problem_name LIKE ?",
+            ('%' + name + '%', )
+        )
+
+        return cursor.fetchall()
+
 def display_problems():
     cursor.execute("SELECT * FROM problems")
     
@@ -114,3 +138,9 @@ def delete_problem():
         print("Problem not found!")
     else:
         print("Problem deleted successfully!")
+
+def delete_problem_gui(problem_id):
+    cursor.execute(
+            "DELETE FROM problems WHERE ID = ?", (problem_id, )
+        )
+    conn.commit()
