@@ -144,3 +144,19 @@ def delete_problem_gui(problem_id):
             "DELETE FROM problems WHERE ID = ?", (problem_id, )
         )
     conn.commit()
+
+def update_problem_gui(problem_id, name, platform, approach, difficulty, date_solved, took_help):
+    cursor.execute(
+        """UPDATE problems
+           SET problem_name = ?, platform = ?, approach = ?,
+               difficulty = ?, date_solved = ?, took_help = ?
+           WHERE ID = ?""",
+        (name, platform, approach, difficulty, date_solved, took_help, problem_id)
+    )
+    conn.commit()
+
+def mark_revised(problem_id):
+    cursor.execute(
+        "UPDATE problems SET revision_date = ? WHERE ID = ?", (date.today().strftime("%d-%m-%Y"), problem_id)
+    )
+    conn.commit()
